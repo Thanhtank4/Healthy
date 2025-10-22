@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 Tư Vấn Sức Khỏe AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            color: white;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-section label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .input-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s;
+        }
+
+        .input-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-analyze:active {
+            transform: translateY(0);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .keywords {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        .diagnosis-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .diagnosis-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .diagnosis-card.primary {
+            border-color: #667eea;
+            border-width: 3px;
+            background: linear-gradient(to right, #f8f9ff, #ffffff);
+        }
+
+        .diagnosis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .diagnosis-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .confidence-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .severity-light {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .severity-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .severity-severe {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .symptoms-matched {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .advice-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+            border-left: 4px solid #667eea;
+        }
+
+        .doctor-warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #721c24;
+            font-weight: 600;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        /* History Styles */
+        .history-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .history-empty-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .history-count {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .btn-clear-all {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-clear-all:hover {
+            background: #c82333;
+        }
+
+        .btn-export-pdf {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-export-pdf:hover {
+            background: #218838;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .history-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-date {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .history-symptoms {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .history-diagnosis {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-view-detail, .btn-delete {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-view-detail {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-view-detail:hover {
+            background: #5568d3;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .main-card {
+                padding: 25px;
+            }
+
+            .diagnosis-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-header {
+                flex-direction: column;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .tab-navigation, .btn-export-pdf, .btn-clear-all, .btn-delete, .btn-view-detail {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Tư Vấn Sức Khỏe AI</h1>
+            <p>Mô tả triệu chứng của bạn để nhận tư vấn sơ bộ</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('consult')">
+                🔍 Tư vấn mới
+            </button>
+            <button class="tab-btn" onclick="switchTab('history')">
+                📋 Lịch sử (<span id="historyCount">0</span>)
+            </button>
+        </div>
+
+        <!-- Consultation Tab -->
+        <div id="consultTab" class="tab-content active">
+            <div class="main-card">
+                <div class="warning-box">
+                    <strong>⚠️ Lưu ý quan trọng:</strong> Đây chỉ là công cụ tư vấn sơ bộ, KHÔNG thay thế cho việc khám bác sĩ. 
+                    Nếu triệu chứng nghiêm trọng hoặc kéo dài, hãy gặp bác sĩ ngay.
+                </div>
+
+                <div class="input-section">
+                    <label for="symptoms">📝 Mô tả triệu chứng của bạn:</label>
+                    <textarea 
+                        id="symptoms" 
+                        placeholder="Ví dụ: Tôi bị ho, đau họng và sốt nhẹ từ 2 ngày nay. Cảm thấy mệt mỏi và hắt hơi nhiều..."
+                        rows="5"
+                    ></textarea>
+                </div>
+
+                <button class="btn-analyze" onclick="analyzeSymptoms()">
+                    🔍 Phân tích và tư vấn
+                </button>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Đang phân tích triệu chứng của bạn...</p>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <div class="results" id="results">
+                    <div class="result-header">
+                        <h2>📊 Kết quả phân tích</h2>
+                        <div class="keywords" id="keywords"></div>
+                    </div>
+                    <div id="diagnosisResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="historyTab" class="tab-content">
+            <div class="main-card">
+                <div id="historyContent"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 Được xây dựng bởi KINGCUP </p>
+        </div>
+    </div>
+
+    <!-- Modal for detail view -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== HISTORY MANAGEMENT =====
+        
+        function getHistory() {
+            const history = localStorage.getItem('healthHistory');
+            return history ? JSON.parse(history) : [];
+        }
+
+        function saveToHistory(symptoms, results) {
+            const history = getHistory();
+            const record = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                symptoms: symptoms,
+                results: results
+            };
+            history.unshift(record); // Add to beginning
+            localStorage.setItem('healthHistory', JSON.stringify(history));
+            updateHistoryCount();
+        }
+
+        function deleteHistoryItem(id) {
+            if (!confirm('Bạn có chắc muốn xóa lịch sử này?')) return;
+            
+            let history = getHistory();
+            history = history.filter(item => item.id !== id);
+            localStorage.setItem('healthHistory', JSON.stringify(history));
+            loadHistory();
+            updateHistoryCount();
+        }
+
+        function clearAllHistory() {
+            if (!confirm('Bạn có chắc muốn xóa TẤT CẢ lịch sử? Hành động này không thể hoàn tác!')) return;
+            
+            localStorage.removeItem('healthHistory');
+            loadHistory();
+            updateHistoryCount();
+        }
+
+        function updateHistoryCount() {
+            const history = getHistory();
+            document.getElementById('historyCount').textContent = history.length;
+        }
+
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${day}/${month}/${year} ${hours}:${minutes}`;
+        }
+
+        function loadHistory() {
+            const history = getHistory();
+            const container = document.getElementById('historyContent');
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="history-empty">
+                        <div class="history-empty-icon">📋</div>
+                        <h3>Chưa có lịch sử tư vấn</h3>
+                        <p>Các lần tư vấn của bạn sẽ được lưu tại đây</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="history-header">
+                    <div class="history-count">
+                        📊 Tổng số: <strong>${history.length}</strong> lần tư vấn
+                    </div>
+                    <div>
+                        <button class="btn-export-pdf" onclick="exportToPDF()">
+                            📄 Xuất PDF
+                        </button>
+                        <button class="btn-clear-all" onclick="clearAllHistory()">
+                            🗑️ Xóa tất cả
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            history.forEach(item => {
+                const primaryDiagnosis = item.results.primary_diagnosis;
+                html += `
+                    <div class="history-item">
+                        <div class="history-item-header">
+                            <div class="history-date">🕒 ${formatDate(item.date)}</div>
+                        </div>
+                        <div class="history-symptoms">
+                            "${item.symptoms.substring(0, 150)}${item.symptoms.length > 150 ? '...' : ''}"
+                        </div>
+                        <div>
+                            <span class="history-diagnosis">
+                                🎯 ${primaryDiagnosis.disease} (${primaryDiagnosis.confidence}%)
+                            </span>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn-view-detail" onclick="viewDetail(${item.id})">
+                                👁️ Xem chi tiết
+                            </button>
+                            <button class="btn-delete" onclick="deleteHistoryItem(${item.id})">
+                                🗑️ Xóa
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function viewDetail(id) {
+            const history = getHistory();
+            const item = history.find(h => h.id === id);
+            if (!item) return;
+
+            const modalContent = document.getElementById('modalContent');
+            let html = `
+                <h2>📋 Chi tiết tư vấn</h2>
+                <p style="color: #666; margin-bottom: 20px;">🕒 ${formatDate(item.date)}</p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 10px;">📝 Triệu chứng:</h3>
+                    <p style="line-height: 1.6;">${item.symptoms}</p>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">🔍 Kết quả phân tích:</h3>
+            `;
+
+            item.results.results.forEach((result, index) => {
+                html += createDiagnosisCardHTML(result, index === 0);
+            });
+
+            modalContent.innerHTML = html;
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        function exportToPDF() {
+            window.print();
+        }
+
+        // ===== TAB SWITCHING =====
+        
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            if (tab === 'consult') {
+                document.getElementById('consultTab').classList.add('active');
+            } else if (tab === 'history') {
+                document.getElementById('historyTab').classList.add('active');
+                loadHistory();
+            }
+        }
+
+        // ===== SYMPTOM ANALYSIS =====
+        
+        async function analyzeSymptoms() {
+            const symptomsInput = document.getElementById('symptoms');
+            const symptoms = symptomsInput.value.trim();
+
+            if (!symptoms || symptoms.length < 5) {
+                showError('Vui lòng mô tả triệu chứng của bạn chi tiết hơn (ít nhất 5 ký tự).');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('results').classList.remove('active');
+            document.getElementById('errorMessage').classList.remove('active');
+            document.querySelector('.btn-analyze').disabled = true;
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ symptoms: symptoms })
+                });
+
+                const data = await response.json();
+
+                document.getElementById('loading').classList.remove('active');
+                document.querySelector('.btn-analyze').disabled = false;
+
+                if (data.success) {
+                    displayResults(data);
+                    // Save to history
+                    saveToHistory(symptoms, data);
+                } else {
+                    showError(data.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
+                }
+            } catch (error) {
+                document.getElementById('loading').classList.remove('active');
+                document.querySelector('.btn-analyze').disabled = false;
+                showError('Không thể kết nối đến server. Vui lòng kiểm tra kết nối và thử lại.');
+                console.error('Error:', error);
+            }
+        }
+
+        function displayResults(data) {
+            const keywordsDiv = document.getElementById('keywords');
+            keywordsDiv.innerHTML = `<strong>Từ khóa phát hiện:</strong> ${data.keywords_found.join(', ')}`;
+
+            const resultsDiv = document.getElementById('diagnosisResults');
+            resultsDiv.innerHTML = '';
+
+            data.results.forEach((result, index) => {
+                const card = createDiagnosisCard(result, index === 0);
+                resultsDiv.appendChild(card);
+            });
+
+            document.getElementById('results').classList.add('active');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function createDiagnosisCard(result, isPrimary) {
+            const card = document.createElement('div');
+            card.className = `diagnosis-card ${isPrimary ? 'primary' : ''}`;
+            card.innerHTML = createDiagnosisCardHTML(result, isPrimary);
+            return card;
+        }
+
+        function createDiagnosisCardHTML(result, isPrimary) {
+            let severityClass = 'severity-light';
+            if (result.severity.includes('Trung bình') || result.severity.includes('Nặng')) {
+                severityClass = 'severity-medium';
+            }
+            if (result.severity.includes('Nặng') || result.severity.includes('Nghiêm trọng')) {
+                severityClass = 'severity-severe';
+            }
+
+            return `
+                <div class="diagnosis-header">
+                    <div class="diagnosis-name">
+                        ${isPrimary ? '🎯 ' : ''}${result.disease}
+                    </div>
+                    <div class="confidence-badge">
+                        ${result.confidence}% phù hợp
+                    </div>
+                </div>
+                <div class="severity-badge ${severityClass}">
+                    Mức độ: ${result.severity}
+                </div>
+                <div class="symptoms-matched">
+                    ✓ Khớp ${result.matched_symptoms}/${result.total_symptoms} triệu chứng
+                </div>
+                <div class="advice-box">
+                    <strong>💊 Tư vấn:</strong><br>
+                    ${result.advice}
+                </div>
+                ${result.should_see_doctor ? `
+                    <div class="doctor-warning">
+                        ⚕️ Bạn nên gặp bác sĩ để được thăm khám và điều trị phù hợp.
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('active');
+        }
+
+        // ===== EVENT LISTENERS =====
+        
+        document.getElementById('symptoms').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                analyzeSymptoms();
+            }
+        });
+
+        document.getElementById('symptoms').addEventListener('input', function() {
+            document.getElementById('errorMessage').classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ===== INITIALIZATION =====
+        
+        updateHistoryCount();
+    </script>
+</body>
+</html>

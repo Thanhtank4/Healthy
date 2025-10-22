@@ -1,0 +1,140 @@
+{
+  "diseases": [
+    {
+      "name": "Cảm lạnh thông thường",
+      "symptoms": [
+        "ho",
+        "sổ mũi",
+        "đau họng",
+        "hắt hơi",
+        "nghẹt mũi",
+        "mệt mỏi nhẹ"
+      ],
+      "advice": "Nghỉ ngơi đầy đủ, uống nhiều nước ấm (trà gừng, mật ong), dùng thuốc giảm đau nếu cần. Nếu triệu chứng kéo dài quá 7 ngày, hãy gặp bác sĩ.",
+      "severity": "Nhẹ",
+      "should_see_doctor": false
+    },
+    {
+      "name": "Cúm (Influenza)",
+      "symptoms": [
+        "sốt cao",
+        "đau đầu",
+        "đau cơ",
+        "mệt mỏi",
+        "ho",
+        "đau họng",
+        "ớn lạnh"
+      ],
+      "advice": "Nghỉ ngơi tuyệt đối, uống nhiều nước, có thể dùng thuốc hạ sốt. NÊN gặp bác sĩ để được kê thuốc kháng virus nếu trong 48h đầu.",
+      "severity": "Trung bình",
+      "should_see_doctor": true
+    },
+    {
+      "name": "Viêm họng",
+      "symptoms": [
+        "đau họng",
+        "khó nuốt",
+        "sưng họng",
+        "sốt nhẹ",
+        "đau khi nói"
+      ],
+      "advice": "Súc miệng nước muối ấm, uống nước ấm, tránh đồ lạnh. Nếu đau kéo dài hoặc sốt cao, cần gặp bác sĩ để kiểm tra.",
+      "severity": "Nhẹ đến Trung bình",
+      "should_see_doctor": false
+    },
+    {
+      "name": "Đau dạ dày",
+      "symptoms": [
+        "đau bụng trên",
+        "buồn nôn",
+        "ợ hơi",
+        "ợ chua",
+        "đầy bụng",
+        "khó tiêu"
+      ],
+      "advice": "Ăn nhẹ nhàng, tránh đồ cay nóng, không ăn quá no. Có thể dùng thuốc kháng acid. Nếu đau dữ dội hoặc kéo dài, hãy gặp bác sĩ.",
+      "severity": "Nhẹ đến Trung bình",
+      "should_see_doctor": false
+    },
+    {
+      "name": "Đau đầu Migraine",
+      "symptoms": [
+        "đau đầu dữ dội",
+        "buồn nôn",
+        "nhạy cảm với ánh sáng",
+        "nhạy cảm với tiếng ồn",
+        "đau một bên đầu"
+      ],
+      "advice": "Nghỉ ngơi trong phòng tối, yên tĩnh. Dùng thuốc giảm đau theo chỉ định. Nếu migraine thường xuyên, cần gặp bác sĩ để được điều trị dài hạn.",
+      "severity": "Trung bình đến Nặng",
+      "should_see_doctor": true
+    },
+    {
+      "name": "Viêm đường hô hấp",
+      "symptoms": [
+        "ho có đờm",
+        "khó thở",
+        "thở khò khè",
+        "đau ngực khi ho",
+        "sốt"
+      ],
+      "advice": "Uống nhiều nước, hít hơi nước ấm, nghỉ ngơi. NÊN gặp bác sĩ để được khám và kê thuốc kháng sinh nếu cần.",
+      "severity": "Trung bình",
+      "should_see_doctor": true
+    },
+    {
+      "name": "Dị ứng",
+      "symptoms": [
+        "hắt hơi",
+        "ngứa mắt",
+        "chảy nước mũi",
+        "ngứa da",
+        "phát ban",
+        "sưng"
+      ],
+      "advice": "Tránh xa tác nhân gây dị ứng, có thể dùng thuốc kháng histamine. Nếu dị ứng nghiêm trọng (khó thở, sưng mặt), CẦN gặp bác sĩ NGAY.",
+      "severity": "Nhẹ đến Nghiêm trọng",
+      "should_see_doctor": false
+    },
+    {
+      "name": "Rối loạn tiêu hóa",
+      "symptoms": [
+        "tiêu chảy",
+        "đau bụng",
+        "buồn nôn",
+        "mất nước",
+        "đi ngoài nhiều lần"
+      ],
+      "advice": "Uống nhiều nước, dung dịch bù điện giải, ăn nhẹ (cháo, cơm trắng). Nếu tiêu chảy kéo dài hoặc có máu, hãy gặp bác sĩ.",
+      "severity": "Nhẹ đến Trung bình",
+      "should_see_doctor": false
+    },
+    {
+      "name": "Viêm amidan",
+      "symptoms": [
+        "đau họng dữ dội",
+        "sưng amidan",
+        "khó nuốt",
+        "sốt cao",
+        "hạch to ở cổ"
+      ],
+      "advice": "Nghỉ ngơi, uống nước ấm, súc miệng nước muối. NÊN gặp bác sĩ để được khám và có thể cần dùng kháng sinh.",
+      "severity": "Trung bình",
+      "should_see_doctor": true
+    },
+    {
+      "name": "Stress và lo âu",
+      "symptoms": [
+        "đau đầu",
+        "mất ngủ",
+        "căng thẳng",
+        "lo lắng",
+        "mệt mỏi",
+        "khó tập trung"
+      ],
+      "advice": "Nghỉ ngơi, tập thể dục nhẹ, thiền, yoga. Nếu stress kéo dài và ảnh hưởng đến cuộc sống, nên gặp bác sĩ hoặc chuyên gia tâm lý.",
+      "severity": "Nhẹ đến Trung bình",
+      "should_see_doctor": false
+    }
+  ]
+}
